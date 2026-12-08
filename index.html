@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SenseFusion | Assistive controls</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+  <header><span class="track">SNH-AI-04</span><h1>SenseFusion</h1><p>Assistive tap controls that recover when the camera loses sight of the hand.</p></header>
+  <section class="panel" aria-labelledby="controls-title">
+    <h2 id="controls-title">Sensor controls</h2>
+    <div class="controls">
+      <label>Scenario<select id="scenario"><option value="normal">Normal taps</option><option value="clap">Clap without wrist motion</option><option value="noisy">Noisy microphone</option><option value="disconnected">Wrist sensor disconnected</option></select></label>
+      <label>Tap count<select id="count"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <button type="button" id="camera">Simulate camera failure</button>
+    </div>
+    <p id="source" class="muted">Simulated sensor data · 25 samples/s</p>
+    <div class="controls uploads">
+      <label>Replay your sensor CSV<input type="file" id="file" accept=".csv,text/csv"></label>
+      <button type="button" id="reset">Use simulated data</button>
+      <a id="sample" download="sensefusion-sample.csv">Download sample CSV</a>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <div class="grid">
+    <section class="panel signal-panel" aria-labelledby="signal-title">
+      <h2 id="signal-title">Sensor timeline</h2>
+      <div id="signals"></div>
+      <p id="axis" class="muted"></p>
+    </section>
+    <section class="panel result" aria-labelledby="result-title">
+      <h2 id="result-title">Command</h2>
+      <div aria-live="polite">
+        <span id="origin" class="track"></span>
+        <p id="command"></p><p id="detail" class="muted"></p>
+      </div>
+      <label id="confidence-label" hidden>Model score <output id="score"></output><meter id="confidence" min="0" max="1"></meter></label>
+      <dl id="health"></dl>
+      <p id="offsets" class="muted"></p>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="test-title">
+    <h2 id="test-title">Camera-outage benchmark</h2>
+    <p class="muted">Held-out simulated recordings. Scores measure performance in this demo only.</p>
+    <div class="metrics" id="metrics"></div>
+  </section>
+</main>
+</body>
+</html>
